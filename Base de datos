@@ -1,0 +1,1409 @@
+{
+  "metadata": {
+    "base_datos": "unrc_ia_sostenible",
+    "version": "2.0-mejorada",
+    "proyecto": "Inteligencia artificial sostenible: evaluación de prompts y proyección del impacto energético y ambiental",
+    "institucion": "Universidad Nacional Rosario Castellanos - Plantel Magdalena Contreras",
+    "carrera": "Licenciatura en Ciencias de Datos para los Negocios (4to Semestre)"
+  },
+  "colecciones": {
+    "estructura_prompts": [
+      {
+        "elemento": "verbo_accion",
+        "etiqueta_ui": "Verbo o instrucción de acción",
+        "orden": 1,
+        "peso_pedagogico": 1.0,
+        "descripcion": "Verbo claro en imperativo o infinitivo que define exactamente la operación cognitiva solicitada al modelo.",
+        "patrones": [
+          "analiza",
+          "resume",
+          "redacta",
+          "compara",
+          "explica",
+          "genera",
+          "calcula",
+          "diseña",
+          "clasifica",
+          "crea",
+          "haz",
+          "evalúa",
+          "sintetiza",
+          "interpreta",
+          "modela",
+          "identifica",
+          "desarrolla"
+        ],
+        "ejemplo_bueno": "Analiza y compara el consumo hídrico...",
+        "recomendacion": "Inicia con un verbo de acción específico (ej. 'Analiza', 'Compara', 'Calcula', 'Resume')."
+      },
+      {
+        "elemento": "rol",
+        "etiqueta_ui": "Rol o profesión de la IA",
+        "orden": 2,
+        "peso_pedagogico": 1.0,
+        "descripcion": "Perfil profesional, académico o técnico que delimita el enfoque y nivel de rigor de la respuesta.",
+        "patrones": [
+          "actúa como",
+          "eres un",
+          "eres una",
+          "como experto",
+          "en el rol de",
+          "profesor",
+          "profesora",
+          "analista",
+          "ingeniero",
+          "ingeniera",
+          "consultor",
+          "consultora",
+          "científico de datos",
+          "investigador"
+        ],
+        "ejemplo_bueno": "Actúa como analista de datos ambientales...",
+        "recomendacion": "Asigna un rol o profesión a la IA (ej. 'Actúa como analista financiero...' o 'Eres profesor de estadística...')."
+      },
+      {
+        "elemento": "contexto",
+        "etiqueta_ui": "Contexto de la solicitud",
+        "orden": 3,
+        "peso_pedagogico": 1.5,
+        "descripcion": "Antecedentes, población objetivo, caso de estudio o entorno académico/empresarial donde se aplicará la salida.",
+        "patrones": [
+          "para una clase",
+          "contexto",
+          "empresa",
+          "estudiantes",
+          "proyecto",
+          "pyme",
+          "universidad",
+          "datos",
+          "semestre",
+          "méxico",
+          "plantel",
+          "magdalena contreras",
+          "negocios",
+          "comunidad",
+          "encuesta"
+        ],
+        "ejemplo_bueno": "...en el contexto de estudiantes universitarios de Ciencia de Datos en Ciudad de México...",
+        "recomendacion": "Añade contexto sobre la audiencia, caso de estudio o entorno de aplicación."
+      },
+      {
+        "elemento": "objetivo",
+        "etiqueta_ui": "Objetivo específico",
+        "orden": 4,
+        "peso_pedagogico": 1.5,
+        "descripcion": "Propósito concreto o decisión que se busca resolver mediante la consulta.",
+        "patrones": [
+          "con el objetivo de",
+          "para identificar",
+          "con el fin de",
+          "busco",
+          "necesito",
+          "evaluar",
+          "resolver",
+          "reducir",
+          "optimizar",
+          "proyectar",
+          "determinar",
+          "medir"
+        ],
+        "ejemplo_bueno": "...con el objetivo de identificar oportunidades de ahorro energético...",
+        "recomendacion": "Define el objetivo específico que debe cumplir la respuesta."
+      },
+      {
+        "elemento": "restricciones",
+        "etiqueta_ui": "Información y restricciones",
+        "orden": 5,
+        "peso_pedagogico": 1.5,
+        "descripcion": "Límites de extensión, exigencia de fuentes verificables o reglas contra alucinaciones para evitar reintentos.",
+        "patrones": [
+          "cita",
+          "fuentes",
+          "máximo",
+          "palabras",
+          "no inventes",
+          "paso a paso",
+          "evita",
+          "basado en",
+          "riguroso",
+          "verificables",
+          "sin suposiciones",
+          "únicamente",
+          "datos reales"
+        ],
+        "ejemplo_bueno": "...en máximo 180 palabras, paso a paso y citando fuentes verificables.",
+        "recomendacion": "Incluye restricciones de extensión o rigor (ej. 'Máximo 150 palabras y cita fuentes verificables') para evitar alucinaciones y reintentos."
+      },
+      {
+        "elemento": "formato",
+        "etiqueta_ui": "Formato de respuesta esperado",
+        "orden": 6,
+        "peso_pedagogico": 1.0,
+        "descripcion": "Estructura visual o técnica de salida esperada (tabla, lista, código, esquema, JSON).",
+        "patrones": [
+          "tabla",
+          "lista",
+          "viñetas",
+          "json",
+          "código",
+          "python",
+          "párrafos",
+          "esquema",
+          "comparativa",
+          "cuadro",
+          "resumen ejecutivo",
+          "matriz",
+          "diagrama"
+        ],
+        "ejemplo_bueno": "...presenta el resultado en una tabla comparativa.",
+        "recomendacion": "Especifica el formato de salida esperado (ej. 'en una tabla comparativa', 'lista numerada' o 'código en Python')."
+      }
+    ],
+    "modelos_ia": [
+      {
+        "clave": "ligero",
+        "nombre": "Modelo Ligero (GPT-4o mini / Gemini Flash / Claude Haiku)",
+        "escenario_ecoprompt": "Bajo",
+        "wh_consulta": 0.24,
+        "ml_agua": 0.26,
+        "fe_mexico_kg_kwh": 0.438,
+        "tarifa_cfe_mxn_kwh": 3.8,
+        "uso_recomendado": "Resúmenes breves, clasificación de texto, redacción cotidiana y consultas rápidas.",
+        "fuente_referencia": "EcoPrompt MX (Tabla 2, PP4.pdf; Jegham et al., 2025)"
+      },
+      {
+        "clave": "estandar",
+        "nombre": "Modelo Estándar (ChatGPT GPT-4o / Gemini Pro / Claude Sonnet)",
+        "escenario_ecoprompt": "Promedio",
+        "wh_consulta": 0.34,
+        "ml_agua": 0.32,
+        "fe_mexico_kg_kwh": 0.438,
+        "tarifa_cfe_mxn_kwh": 3.8,
+        "uso_recomendado": "Análisis de datos, programación en Python, diseño de modelos y síntesis académica.",
+        "fuente_referencia": "EcoPrompt MX (Tabla 2, PP4.pdf; Huerga, 2023)"
+      },
+      {
+        "clave": "pesado",
+        "nombre": "Modelo Razonamiento / Multimodal Pesado (o1/o3 / Generación de Imagen)",
+        "escenario_ecoprompt": "Alto",
+        "wh_consulta": 0.5,
+        "ml_agua": 0.9,
+        "fe_mexico_kg_kwh": 0.438,
+        "tarifa_cfe_mxn_kwh": 3.8,
+        "uso_recomendado": "Demostraciones matemáticas complejas, depuración profunda o generación multimedia.",
+        "fuente_referencia": "EcoPrompt MX (Tabla 2, PP4.pdf; Dun, 2026)"
+      }
+    ],
+    "corpus_prompts_entrenamiento": [
+      {
+        "prompt_id": "PRM-001",
+        "texto": "hazme un ensayo de finanzas",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 0,
+          "contexto": 0,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 0,
+          "n_palabras": 5,
+          "score_estructural": 1
+        },
+        "etiqueta": 0,
+        "clasificacion": "Deficiente",
+        "reintentos_esperados": 4
+      },
+      {
+        "prompt_id": "PRM-002",
+        "texto": "explica redes neuronales",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 0,
+          "contexto": 0,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 0,
+          "n_palabras": 3,
+          "score_estructural": 1
+        },
+        "etiqueta": 0,
+        "clasificacion": "Deficiente",
+        "reintentos_esperados": 4
+      },
+      {
+        "prompt_id": "PRM-003",
+        "texto": "dame ideas de negocio",
+        "features": {
+          "verbo_accion": 0,
+          "rol": 0,
+          "contexto": 0,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 0,
+          "n_palabras": 4,
+          "score_estructural": 0
+        },
+        "etiqueta": 0,
+        "clasificacion": "Deficiente",
+        "reintentos_esperados": 4
+      },
+      {
+        "prompt_id": "PRM-004",
+        "texto": "que es una ecuacion diferencial",
+        "features": {
+          "verbo_accion": 0,
+          "rol": 0,
+          "contexto": 0,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 0,
+          "n_palabras": 5,
+          "score_estructural": 0
+        },
+        "etiqueta": 0,
+        "clasificacion": "Deficiente",
+        "reintentos_esperados": 4
+      },
+      {
+        "prompt_id": "PRM-005",
+        "texto": "resume este tema de IA",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 0,
+          "contexto": 0,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 0,
+          "n_palabras": 5,
+          "score_estructural": 1
+        },
+        "etiqueta": 0,
+        "clasificacion": "Deficiente",
+        "reintentos_esperados": 4
+      },
+      {
+        "prompt_id": "PRM-006",
+        "texto": "codigo en python",
+        "features": {
+          "verbo_accion": 0,
+          "rol": 0,
+          "contexto": 0,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 1,
+          "n_palabras": 3,
+          "score_estructural": 1
+        },
+        "etiqueta": 0,
+        "clasificacion": "Deficiente",
+        "reintentos_esperados": 4
+      },
+      {
+        "prompt_id": "PRM-007",
+        "texto": "hablame de bases de datos",
+        "features": {
+          "verbo_accion": 0,
+          "rol": 0,
+          "contexto": 1,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 0,
+          "n_palabras": 5,
+          "score_estructural": 1
+        },
+        "etiqueta": 0,
+        "clasificacion": "Deficiente",
+        "reintentos_esperados": 4
+      },
+      {
+        "prompt_id": "PRM-008",
+        "texto": "que es criptografia",
+        "features": {
+          "verbo_accion": 0,
+          "rol": 0,
+          "contexto": 0,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 0,
+          "n_palabras": 3,
+          "score_estructural": 0
+        },
+        "etiqueta": 0,
+        "clasificacion": "Deficiente",
+        "reintentos_esperados": 4
+      },
+      {
+        "prompt_id": "PRM-009",
+        "texto": "ayuda con mi tarea de estadistica",
+        "features": {
+          "verbo_accion": 0,
+          "rol": 0,
+          "contexto": 0,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 0,
+          "n_palabras": 6,
+          "score_estructural": 0
+        },
+        "etiqueta": 0,
+        "clasificacion": "Deficiente",
+        "reintentos_esperados": 4
+      },
+      {
+        "prompt_id": "PRM-010",
+        "texto": "cuanta agua gasta chatgpt",
+        "features": {
+          "verbo_accion": 0,
+          "rol": 0,
+          "contexto": 0,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 0,
+          "n_palabras": 4,
+          "score_estructural": 0
+        },
+        "etiqueta": 0,
+        "clasificacion": "Deficiente",
+        "reintentos_esperados": 4
+      },
+      {
+        "prompt_id": "PRM-011",
+        "texto": "hazme un resumen de esto",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 0,
+          "contexto": 0,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 0,
+          "n_palabras": 5,
+          "score_estructural": 1
+        },
+        "etiqueta": 0,
+        "clasificacion": "Deficiente",
+        "reintentos_esperados": 4
+      },
+      {
+        "prompt_id": "PRM-012",
+        "texto": "que es el overfitting",
+        "features": {
+          "verbo_accion": 0,
+          "rol": 0,
+          "contexto": 0,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 0,
+          "n_palabras": 4,
+          "score_estructural": 0
+        },
+        "etiqueta": 0,
+        "clasificacion": "Deficiente",
+        "reintentos_esperados": 4
+      },
+      {
+        "prompt_id": "PRM-013",
+        "texto": "dime sobre cambio climatico",
+        "features": {
+          "verbo_accion": 0,
+          "rol": 0,
+          "contexto": 0,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 0,
+          "n_palabras": 4,
+          "score_estructural": 0
+        },
+        "etiqueta": 0,
+        "clasificacion": "Deficiente",
+        "reintentos_esperados": 4
+      },
+      {
+        "prompt_id": "PRM-014",
+        "texto": "como hacer una encuesta",
+        "features": {
+          "verbo_accion": 0,
+          "rol": 0,
+          "contexto": 1,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 0,
+          "n_palabras": 4,
+          "score_estructural": 1
+        },
+        "etiqueta": 0,
+        "clasificacion": "Deficiente",
+        "reintentos_esperados": 4
+      },
+      {
+        "prompt_id": "PRM-015",
+        "texto": "explica la regresion lineal",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 0,
+          "contexto": 0,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 0,
+          "n_palabras": 4,
+          "score_estructural": 1
+        },
+        "etiqueta": 0,
+        "clasificacion": "Deficiente",
+        "reintentos_esperados": 4
+      },
+      {
+        "prompt_id": "PRM-016",
+        "texto": "dame ejemplos de empresas",
+        "features": {
+          "verbo_accion": 0,
+          "rol": 0,
+          "contexto": 1,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 0,
+          "n_palabras": 4,
+          "score_estructural": 1
+        },
+        "etiqueta": 0,
+        "clasificacion": "Deficiente",
+        "reintentos_esperados": 4
+      },
+      {
+        "prompt_id": "PRM-017",
+        "texto": "que es mongodb",
+        "features": {
+          "verbo_accion": 0,
+          "rol": 0,
+          "contexto": 0,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 0,
+          "n_palabras": 3,
+          "score_estructural": 0
+        },
+        "etiqueta": 0,
+        "clasificacion": "Deficiente",
+        "reintentos_esperados": 4
+      },
+      {
+        "prompt_id": "PRM-018",
+        "texto": "haz un texto sobre innovacion social",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 0,
+          "contexto": 0,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 0,
+          "n_palabras": 6,
+          "score_estructural": 1
+        },
+        "etiqueta": 0,
+        "clasificacion": "Deficiente",
+        "reintentos_esperados": 4
+      },
+      {
+        "prompt_id": "PRM-019",
+        "texto": "resuelve esta integral",
+        "features": {
+          "verbo_accion": 0,
+          "rol": 0,
+          "contexto": 0,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 0,
+          "n_palabras": 3,
+          "score_estructural": 0
+        },
+        "etiqueta": 0,
+        "clasificacion": "Deficiente",
+        "reintentos_esperados": 4
+      },
+      {
+        "prompt_id": "PRM-020",
+        "texto": "como funciona la inteligencia artificial",
+        "features": {
+          "verbo_accion": 0,
+          "rol": 0,
+          "contexto": 0,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 0,
+          "n_palabras": 5,
+          "score_estructural": 0
+        },
+        "etiqueta": 0,
+        "clasificacion": "Deficiente",
+        "reintentos_esperados": 4
+      },
+      {
+        "prompt_id": "PRM-021",
+        "texto": "Actúa como profesor y explica redes neuronales para estudiantes de cuarto semestre",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 1,
+          "contexto": 1,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 0,
+          "n_palabras": 12,
+          "score_estructural": 3
+        },
+        "etiqueta": 1,
+        "clasificacion": "Intermedio",
+        "reintentos_esperados": 2
+      },
+      {
+        "prompt_id": "PRM-022",
+        "texto": "Analiza el impacto ambiental de la IA en una tabla comparativa",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 0,
+          "contexto": 0,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 1,
+          "n_palabras": 11,
+          "score_estructural": 2
+        },
+        "etiqueta": 1,
+        "clasificacion": "Intermedio",
+        "reintentos_esperados": 2
+      },
+      {
+        "prompt_id": "PRM-023",
+        "texto": "Redacta un resumen de finanzas corporativas para mi proyecto universitario",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 0,
+          "contexto": 1,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 0,
+          "n_palabras": 10,
+          "score_estructural": 2
+        },
+        "etiqueta": 1,
+        "clasificacion": "Intermedio",
+        "reintentos_esperados": 2
+      },
+      {
+        "prompt_id": "PRM-024",
+        "texto": "Genera un código en Python paso a paso para limpiar datos faltantes",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 0,
+          "contexto": 1,
+          "objetivo": 0,
+          "restricciones": 1,
+          "formato": 1,
+          "n_palabras": 12,
+          "score_estructural": 4
+        },
+        "etiqueta": 1,
+        "clasificacion": "Intermedio",
+        "reintentos_esperados": 2
+      },
+      {
+        "prompt_id": "PRM-025",
+        "texto": "Explica qué es una base de datos NoSQL como MongoDB usando una lista con viñetas",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 0,
+          "contexto": 1,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 1,
+          "n_palabras": 15,
+          "score_estructural": 3
+        },
+        "etiqueta": 1,
+        "clasificacion": "Intermedio",
+        "reintentos_esperados": 2
+      },
+      {
+        "prompt_id": "PRM-026",
+        "texto": "Compara los modelos de difusión y las GAN para una clase de inteligencia artificial",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 0,
+          "contexto": 1,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 0,
+          "n_palabras": 14,
+          "score_estructural": 2
+        },
+        "etiqueta": 1,
+        "clasificacion": "Intermedio",
+        "reintentos_esperados": 2
+      },
+      {
+        "prompt_id": "PRM-027",
+        "texto": "Actúa como analista de datos y resume los resultados de una encuesta estudiantil",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 1,
+          "contexto": 1,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 1,
+          "n_palabras": 13,
+          "score_estructural": 4
+        },
+        "etiqueta": 1,
+        "clasificacion": "Intermedio",
+        "reintentos_esperados": 2
+      },
+      {
+        "prompt_id": "PRM-028",
+        "texto": "Calcula el consumo energético de centros de datos en un cuadro comparativo",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 0,
+          "contexto": 1,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 1,
+          "n_palabras": 12,
+          "score_estructural": 3
+        },
+        "etiqueta": 1,
+        "clasificacion": "Intermedio",
+        "reintentos_esperados": 2
+      },
+      {
+        "prompt_id": "PRM-029",
+        "texto": "Explica el algoritmo SHA-256 en el contexto de seguridad informática paso a paso",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 0,
+          "contexto": 1,
+          "objetivo": 0,
+          "restricciones": 1,
+          "formato": 0,
+          "n_palabras": 14,
+          "score_estructural": 3
+        },
+        "etiqueta": 1,
+        "clasificacion": "Intermedio",
+        "reintentos_esperados": 2
+      },
+      {
+        "prompt_id": "PRM-030",
+        "texto": "Diseña una estrategia de innovación social para estudiantes universitarios en México",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 0,
+          "contexto": 1,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 0,
+          "n_palabras": 11,
+          "score_estructural": 2
+        },
+        "etiqueta": 1,
+        "clasificacion": "Intermedio",
+        "reintentos_esperados": 2
+      },
+      {
+        "prompt_id": "PRM-031",
+        "texto": "Analiza las causas de las alucinaciones en LLMs y preséntalo en párrafos breves",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 0,
+          "contexto": 0,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 1,
+          "n_palabras": 13,
+          "score_estructural": 2
+        },
+        "etiqueta": 1,
+        "clasificacion": "Intermedio",
+        "reintentos_esperados": 2
+      },
+      {
+        "prompt_id": "PRM-032",
+        "texto": "Actúa como consultor y evalúa los riesgos financieros de una pyme en una lista",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 1,
+          "contexto": 1,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 1,
+          "n_palabras": 14,
+          "score_estructural": 4
+        },
+        "etiqueta": 1,
+        "clasificacion": "Intermedio",
+        "reintentos_esperados": 2
+      },
+      {
+        "prompt_id": "PRM-033",
+        "texto": "Genera un esquema sobre estadística multivariada para mi proyecto de Ciencia de Datos",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 0,
+          "contexto": 1,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 1,
+          "n_palabras": 13,
+          "score_estructural": 3
+        },
+        "etiqueta": 1,
+        "clasificacion": "Intermedio",
+        "reintentos_esperados": 2
+      },
+      {
+        "prompt_id": "PRM-034",
+        "texto": "Explica las ecuaciones diferenciales ordinarias aplicadas al crecimiento poblacional",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 0,
+          "contexto": 0,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 0,
+          "n_palabras": 9,
+          "score_estructural": 1
+        },
+        "etiqueta": 1,
+        "clasificacion": "Intermedio",
+        "reintentos_esperados": 2
+      },
+      {
+        "prompt_id": "PRM-035",
+        "texto": "Resume la importancia del pensamiento crítico frente a la IA en máximo 150 palabras",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 0,
+          "contexto": 0,
+          "objetivo": 0,
+          "restricciones": 1,
+          "formato": 0,
+          "n_palabras": 14,
+          "score_estructural": 2
+        },
+        "etiqueta": 1,
+        "clasificacion": "Intermedio",
+        "reintentos_esperados": 2
+      },
+      {
+        "prompt_id": "PRM-036",
+        "texto": "Actúa como ingeniero de datos y escribe código en Python para conectar MongoDB",
+        "features": {
+          "verbo_accion": 0,
+          "rol": 1,
+          "contexto": 1,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 1,
+          "n_palabras": 13,
+          "score_estructural": 3
+        },
+        "etiqueta": 1,
+        "clasificacion": "Intermedio",
+        "reintentos_esperados": 2
+      },
+      {
+        "prompt_id": "PRM-037",
+        "texto": "Compara la tarifa eléctrica y la huella de carbono en una tabla sencilla",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 0,
+          "contexto": 0,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 1,
+          "n_palabras": 13,
+          "score_estructural": 2
+        },
+        "etiqueta": 1,
+        "clasificacion": "Intermedio",
+        "reintentos_esperados": 2
+      },
+      {
+        "prompt_id": "PRM-038",
+        "texto": "Redacta preguntas cerradas para una encuesta sobre hábitos digitales en la universidad",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 0,
+          "contexto": 1,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 0,
+          "n_palabras": 12,
+          "score_estructural": 2
+        },
+        "etiqueta": 1,
+        "clasificacion": "Intermedio",
+        "reintentos_esperados": 2
+      },
+      {
+        "prompt_id": "PRM-039",
+        "texto": "Explica cómo funciona la arquitectura Transformer sin tecnicismos innecesarios",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 0,
+          "contexto": 0,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 0,
+          "n_palabras": 9,
+          "score_estructural": 1
+        },
+        "etiqueta": 1,
+        "clasificacion": "Intermedio",
+        "reintentos_esperados": 2
+      },
+      {
+        "prompt_id": "PRM-040",
+        "texto": "Analiza el problema de sobreajuste en redes neuronales usando ejemplos de datos",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 0,
+          "contexto": 1,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 0,
+          "n_palabras": 12,
+          "score_estructural": 2
+        },
+        "etiqueta": 1,
+        "clasificacion": "Intermedio",
+        "reintentos_esperados": 2
+      },
+      {
+        "prompt_id": "PRM-041",
+        "texto": "Actúa como analista de datos. Analiza el consumo energético de centros de datos en el contexto de estudiantes universitarios con el objetivo de reducir emisiones. Presenta los resultados en una tabla comparativa de máximo 200 palabras y cita fuentes verificables.",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 1,
+          "contexto": 1,
+          "objetivo": 1,
+          "restricciones": 1,
+          "formato": 1,
+          "n_palabras": 40,
+          "score_estructural": 6
+        },
+        "etiqueta": 2,
+        "clasificacion": "Bueno",
+        "reintentos_esperados": 0
+      },
+      {
+        "prompt_id": "PRM-042",
+        "texto": "Eres un profesor de estadística multivariada. Explica el análisis de componentes principales para un proyecto de Ciencia de Datos con el fin de reducir dimensionalidad. Usa una lista numerada paso a paso y evita tecnicismos innecesarios.",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 1,
+          "contexto": 1,
+          "objetivo": 1,
+          "restricciones": 1,
+          "formato": 1,
+          "n_palabras": 36,
+          "score_estructural": 6
+        },
+        "etiqueta": 2,
+        "clasificacion": "Bueno",
+        "reintentos_esperados": 0
+      },
+      {
+        "prompt_id": "PRM-043",
+        "texto": "Actúa como consultor financiero. Evalúa la viabilidad de una pyme en Ciudad de México para identificar riesgos de liquidez. Entrega el diagnóstico en formato de esquema ejecutivo basado en indicadores reales.",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 1,
+          "contexto": 1,
+          "objetivo": 1,
+          "restricciones": 1,
+          "formato": 1,
+          "n_palabras": 31,
+          "score_estructural": 6
+        },
+        "etiqueta": 2,
+        "clasificacion": "Bueno",
+        "reintentos_esperados": 0
+      },
+      {
+        "prompt_id": "PRM-044",
+        "texto": "Eres un científico de datos especializado en sustentabilidad. Calcula la huella hídrica y de carbono en el contexto de la Universidad Rosario Castellanos con el objetivo de proponer hábitos responsables. Usa una tabla de máximo 180 palabras con datos reales.",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 1,
+          "contexto": 1,
+          "objetivo": 1,
+          "restricciones": 1,
+          "formato": 1,
+          "n_palabras": 40,
+          "score_estructural": 6
+        },
+        "etiqueta": 2,
+        "clasificacion": "Bueno",
+        "reintentos_esperados": 0
+      },
+      {
+        "prompt_id": "PRM-045",
+        "texto": "Actúa como ingeniero de software. Diseña una base de datos NoSQL en MongoDB para un proyecto de estudiantes de cuarto semestre con el fin de almacenar encuestas y prompts. Presenta el esquema en formato JSON paso a paso.",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 1,
+          "contexto": 1,
+          "objetivo": 1,
+          "restricciones": 1,
+          "formato": 1,
+          "n_palabras": 38,
+          "score_estructural": 6
+        },
+        "etiqueta": 2,
+        "clasificacion": "Bueno",
+        "reintentos_esperados": 0
+      },
+      {
+        "prompt_id": "PRM-046",
+        "texto": "Eres un profesor de matemáticas aplicadas. Modela el crecimiento de usuarios de IA en una universidad mediante ecuaciones diferenciales ordinarias para proyectar el riesgo ambiental a 36 meses. Explica cada variable en una lista estructurada sin suposiciones.",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 1,
+          "contexto": 1,
+          "objetivo": 1,
+          "restricciones": 1,
+          "formato": 1,
+          "n_palabras": 37,
+          "score_estructural": 6
+        },
+        "etiqueta": 2,
+        "clasificacion": "Bueno",
+        "reintentos_esperados": 0
+      },
+      {
+        "prompt_id": "PRM-047",
+        "texto": "Actúa como experto en ciberseguridad. Explica el uso de funciones hash SHA-256 en el contexto de protección de datos de encuestas universitarias con el objetivo de garantizar el anonimato. Presenta un ejemplo de código en Python de máximo 150 palabras.",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 1,
+          "contexto": 1,
+          "objetivo": 1,
+          "restricciones": 1,
+          "formato": 1,
+          "n_palabras": 41,
+          "score_estructural": 6
+        },
+        "etiqueta": 2,
+        "clasificacion": "Bueno",
+        "reintentos_esperados": 0
+      },
+      {
+        "prompt_id": "PRM-048",
+        "texto": "Eres un investigador en educación digital. Analiza el riesgo de alucinaciones en modelos de lenguaje dentro de la comunidad estudiantil para diseñar un taller de alfabetización en IA. Entrega una comparativa en tabla basada en fuentes verificables.",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 1,
+          "contexto": 1,
+          "objetivo": 0,
+          "restricciones": 1,
+          "formato": 1,
+          "n_palabras": 37,
+          "score_estructural": 5
+        },
+        "etiqueta": 2,
+        "clasificacion": "Bueno",
+        "reintentos_esperados": 0
+      },
+      {
+        "prompt_id": "PRM-049",
+        "texto": "Actúa como analista financiero corporativo. Compara el costo eléctrico asociado al uso de modelos ligeros y pesados en empresas mexicanas con el objetivo de optimizar presupuestos de TI. Presenta los hallazgos en un cuadro comparativo riguroso.",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 1,
+          "contexto": 1,
+          "objetivo": 1,
+          "restricciones": 1,
+          "formato": 1,
+          "n_palabras": 36,
+          "score_estructural": 6
+        },
+        "etiqueta": 2,
+        "clasificacion": "Bueno",
+        "reintentos_esperados": 0
+      },
+      {
+        "prompt_id": "PRM-050",
+        "texto": "Eres un especialista en aprendizaje profundo. Explica cómo aplicar Dropout y Early Stopping en una red neuronal Keras para resolver el sobreajuste en conjuntos de datos pequeños. Usa una lista paso a paso con código en Python.",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 1,
+          "contexto": 1,
+          "objetivo": 1,
+          "restricciones": 1,
+          "formato": 1,
+          "n_palabras": 37,
+          "score_estructural": 6
+        },
+        "etiqueta": 2,
+        "clasificacion": "Bueno",
+        "reintentos_esperados": 0
+      },
+      {
+        "prompt_id": "PRM-051",
+        "texto": "Actúa como consultor en innovación social. Diseña un plan de intervención de 2 horas para estudiantes de Magdalena Contreras con el fin de fomentar el uso crítico de la IA generativa. Organiza el temario en una tabla de máximo 200 palabras.",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 1,
+          "contexto": 1,
+          "objetivo": 1,
+          "restricciones": 1,
+          "formato": 1,
+          "n_palabras": 41,
+          "score_estructural": 6
+        },
+        "etiqueta": 2,
+        "clasificacion": "Bueno",
+        "reintentos_esperados": 0
+      },
+      {
+        "prompt_id": "PRM-052",
+        "texto": "Eres un analista de datos ambientales. Sintetiza la relación entre el número de reintentos en prompts y el gasto de agua dulce en servidores para concientizar a jóvenes universitarios. Presenta tres recomendaciones clave en viñetas basadas en datos reales.",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 1,
+          "contexto": 1,
+          "objetivo": 0,
+          "restricciones": 1,
+          "formato": 1,
+          "n_palabras": 39,
+          "score_estructural": 5
+        },
+        "etiqueta": 2,
+        "clasificacion": "Bueno",
+        "reintentos_esperados": 0
+      },
+      {
+        "prompt_id": "PRM-053",
+        "texto": "Actúa como profesor de Ciencia de Datos para los Negocios. Evalúa la calidad estructural de un prompt en el contexto académico para minimizar consultas repetitivas. Entrega una rúbrica de 6 criterios en formato de tabla.",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 1,
+          "contexto": 1,
+          "objetivo": 0,
+          "restricciones": 0,
+          "formato": 1,
+          "n_palabras": 35,
+          "score_estructural": 4
+        },
+        "etiqueta": 2,
+        "clasificacion": "Bueno",
+        "reintentos_esperados": 0
+      },
+      {
+        "prompt_id": "PRM-054",
+        "texto": "Eres un ingeniero en inteligencia artificial. Compara las arquitecturas de redes neuronales multicapa y modelos Transformer para identificar sus casos de uso en negocios. Usa un esquema comparativo de máximo 180 palabras y cita fuentes verificables.",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 1,
+          "contexto": 1,
+          "objetivo": 1,
+          "restricciones": 1,
+          "formato": 1,
+          "n_palabras": 36,
+          "score_estructural": 6
+        },
+        "etiqueta": 2,
+        "clasificacion": "Bueno",
+        "reintentos_esperados": 0
+      },
+      {
+        "prompt_id": "PRM-055",
+        "texto": "Actúa como economista ambiental. Analiza el factor de emisión eléctrica de México en el contexto del consumo digital universitario con el objetivo de estimar kilogramos de CO2e anuales. Presenta el procedimiento paso a paso en lista numerada.",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 1,
+          "contexto": 1,
+          "objetivo": 1,
+          "restricciones": 1,
+          "formato": 1,
+          "n_palabras": 37,
+          "score_estructural": 6
+        },
+        "etiqueta": 2,
+        "clasificacion": "Bueno",
+        "reintentos_esperados": 0
+      },
+      {
+        "prompt_id": "PRM-056",
+        "texto": "Eres un arquitecto de datos. Explica las ventajas de las colecciones documentales frente a hojas de cálculo planas para gestionar datos de encuestas y modelos predictivos. Estructura la respuesta en una tabla comparativa de máximo 160 palabras.",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 1,
+          "contexto": 1,
+          "objetivo": 0,
+          "restricciones": 1,
+          "formato": 1,
+          "n_palabras": 37,
+          "score_estructural": 5
+        },
+        "etiqueta": 2,
+        "clasificacion": "Bueno",
+        "reintentos_esperados": 0
+      },
+      {
+        "prompt_id": "PRM-057",
+        "texto": "Actúa como tutor académico. Redacta una guía práctica de verificación de información generada por IA para estudiantes de cuarto semestre con el fin de evitar errores históricos en entregas escolares. Usa viñetas claras y ejemplos concretos.",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 1,
+          "contexto": 1,
+          "objetivo": 1,
+          "restricciones": 1,
+          "formato": 1,
+          "n_palabras": 36,
+          "score_estructural": 6
+        },
+        "etiqueta": 2,
+        "clasificacion": "Bueno",
+        "reintentos_esperados": 0
+      },
+      {
+        "prompt_id": "PRM-058",
+        "texto": "Eres un analista cuantitativo. Interpreta los escenarios bajo, promedio y alto de consumo energético en consultas de IA para fundamentar políticas institucionales en la universidad. Presenta un resumen ejecutivo en párrafos breves sin suposiciones.",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 1,
+          "contexto": 1,
+          "objetivo": 0,
+          "restricciones": 1,
+          "formato": 1,
+          "n_palabras": 34,
+          "score_estructural": 5
+        },
+        "etiqueta": 2,
+        "clasificacion": "Bueno",
+        "reintentos_esperados": 0
+      },
+      {
+        "prompt_id": "PRM-059",
+        "texto": "Actúa como desarrollador Python. Genera un script limpio para integrar un modelo de clasificación de TensorFlow con una base de datos MongoDB con el objetivo de registrar evaluaciones en tiempo real. Entrega únicamente el código documentado paso a paso.",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 1,
+          "contexto": 1,
+          "objetivo": 1,
+          "restricciones": 1,
+          "formato": 1,
+          "n_palabras": 39,
+          "score_estructural": 6
+        },
+        "etiqueta": 2,
+        "clasificacion": "Bueno",
+        "reintentos_esperados": 0
+      },
+      {
+        "prompt_id": "PRM-060",
+        "texto": "Eres un investigador en sustentabilidad tecnológica. Identifica estrategias de ingeniería de prompts para reducir la longitud de tokens innecesarios en tareas universitarias. Presenta cinco acciones prácticas en lista numerada de máximo 150 palabras.",
+        "features": {
+          "verbo_accion": 1,
+          "rol": 1,
+          "contexto": 0,
+          "objetivo": 1,
+          "restricciones": 1,
+          "formato": 1,
+          "n_palabras": 33,
+          "score_estructural": 5
+        },
+        "etiqueta": 2,
+        "clasificacion": "Bueno",
+        "reintentos_esperados": 0
+      }
+    ],
+    "hallazgos_encuesta_unrc": [
+      {
+        "registro_id": "7b53aa144a688733",
+        "institucion": "Universidad Nacional Rosario Castellanos",
+        "plantel": "Magdalena Contreras",
+        "carrera": "Licenciatura en Ciencias de Datos para los Negocios",
+        "grupo": "402",
+        "semestre": 4,
+        "rango_edad": "18-26 años",
+        "muestra_n": 31,
+        "diccionarios_codificacion": {
+          "frecuencia_semanal": {
+            "1 a 2 días": 1,
+            "3 a 4 días": 2,
+            "Todos los días": 3
+          },
+          "prompts_dia": {
+            "Menos de 5": 1,
+            "De 5 a 15": 2,
+            "De 16 a 30": 3,
+            "Más de 30": 4
+          },
+          "reintentos": {
+            "Una vez": 1,
+            "De 2 a 3 veces": 2,
+            "De 4 a 6 veces": 3,
+            "Más de 6 veces": 4
+          },
+          "entrega_sin_cambios": {
+            "Nunca": 1,
+            "A veces": 2,
+            "Frecuentemente": 3,
+            "Siempre": 4
+          },
+          "capacitacion_previa": {
+            "No": 0,
+            "Sí, por cuenta propia": 1,
+            "Sí, impartida por la universidad": 2
+          }
+        },
+        "resultados_anuales_grupo_n31": {
+          "bajo": {
+            "electricidad_kwh": 3.56,
+            "co2e_kg": 1.56,
+            "agua_litros": 3.85,
+            "costo_mxn": 13.52
+          },
+          "promedio": {
+            "electricidad_kwh": 5.04,
+            "co2e_kg": 2.21,
+            "agua_litros": 4.74,
+            "costo_mxn": 19.15
+          },
+          "alto": {
+            "electricidad_kwh": 7.41,
+            "co2e_kg": 3.25,
+            "agua_litros": 13.34,
+            "costo_mxn": 28.16
+          }
+        },
+        "promedio_anual_por_estudiante": {
+          "bajo": {
+            "electricidad_kwh": 0.11,
+            "co2e_kg": 0.05,
+            "agua_litros": 0.12,
+            "costo_mxn": 0.44
+          },
+          "promedio": {
+            "electricidad_kwh": 0.16,
+            "co2e_kg": 0.07,
+            "agua_litros": 0.15,
+            "costo_mxn": 0.62
+          },
+          "alto": {
+            "electricidad_kwh": 0.24,
+            "co2e_kg": 0.1,
+            "agua_litros": 0.43,
+            "costo_mxn": 0.91
+          }
+        },
+        "hallazgos_uso_critico": [
+          "Las instrucciones vagas generan de 4 a 6 reintentos por consulta, multiplicando el gasto energético e hídrico.",
+          "Se detectó entrega de trabajos sin cambios y baja identificación de errores históricos en textos generados por IA.",
+          "El modelo previo de clasificación de perfiles sobre N=31 presentó sobreajuste (57.14% accuracy en época 18), justificando la transición hacia la evaluación estructural de prompts."
+        ]
+      }
+    ],
+    "escenarios_edo": [
+      {
+        "escenario_id": "ESC-1",
+        "nombre": "Escenario 1: Uso responsable y optimizado",
+        "descripcion": "Los estudiantes estructuran sus prompts con los 6 elementos clave, reducen reintentos y seleccionan modelos eficientes.",
+        "parametros": {
+          "K": 1800,
+          "U0": 450,
+          "r": 0.0035,
+          "q_consultas_dia": 0.9,
+          "e_wh_consulta": 0.24,
+          "FE": 0.438
+        },
+        "proyecciones": [
+          {
+            "horizonte_meses": 12,
+            "usuarios_activos": 1007.0,
+            "co2e_acumulado_kg": 24.75,
+            "energia_acumulada_kwh": 56.51
+          },
+          {
+            "horizonte_meses": 24,
+            "usuarios_activos": 1481.2,
+            "co2e_acumulado_kg": 68.58,
+            "energia_acumulada_kwh": 156.58
+          },
+          {
+            "horizonte_meses": 36,
+            "usuarios_activos": 1699.4,
+            "co2e_acumulado_kg": 123.75,
+            "energia_acumulada_kwh": 282.53
+          }
+        ]
+      },
+      {
+        "escenario_id": "ESC-2",
+        "nombre": "Escenario 2: Uso habitual (Línea base Encuesta UNRC)",
+        "descripcion": "Se mantienen los patrones promedio identificados en la encuesta del plantel Magdalena Contreras sin capacitación formal.",
+        "parametros": {
+          "K": 1800,
+          "U0": 450,
+          "r": 0.005,
+          "q_consultas_dia": 1.29,
+          "e_wh_consulta": 0.34,
+          "FE": 0.438
+        },
+        "proyecciones": [
+          {
+            "horizonte_meses": 12,
+            "usuarios_activos": 1213.4,
+            "co2e_acumulado_kg": 57.58,
+            "energia_acumulada_kwh": 131.46
+          },
+          {
+            "horizonte_meses": 24,
+            "usuarios_activos": 1672.1,
+            "co2e_acumulado_kg": 161.36,
+            "energia_acumulada_kwh": 368.4
+          },
+          {
+            "horizonte_meses": 36,
+            "usuarios_activos": 1778.1,
+            "co2e_acumulado_kg": 282.89,
+            "energia_acumulada_kwh": 645.87
+          }
+        ]
+      },
+      {
+        "escenario_id": "ESC-3",
+        "nombre": "Escenario 3: Crecimiento sin optimización",
+        "descripcion": "Adopción acelerada sin alfabetización digital, alto número de reintentos por ambigüedad y uso indiscriminado de modelos pesados.",
+        "parametros": {
+          "K": 1800,
+          "U0": 450,
+          "r": 0.008,
+          "q_consultas_dia": 2.4,
+          "e_wh_consulta": 0.5,
+          "FE": 0.438
+        },
+        "proyecciones": [
+          {
+            "horizonte_meses": 12,
+            "usuarios_activos": 1550.2,
+            "co2e_acumulado_kg": 203.24,
+            "energia_acumulada_kwh": 464.02
+          },
+          {
+            "horizonte_meses": 24,
+            "usuarios_activos": 1785.0,
+            "co2e_acumulado_kg": 533.89,
+            "energia_acumulada_kwh": 1218.93
+          },
+          {
+            "horizonte_meses": 36,
+            "usuarios_activos": 1799.2,
+            "co2e_acumulado_kg": 878.54,
+            "energia_acumulada_kwh": 2005.8
+          }
+        ]
+      }
+    ],
+    "historial_evaluaciones": []
+  }
+}
